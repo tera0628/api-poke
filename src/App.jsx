@@ -1,60 +1,54 @@
-import { useState } from 'react'
-import Input from "./Componemt/Input"
-import Output from "./Componemt/Output"
-import './App.css'
-import List from './Componemt/List'
+import { useState } from "react";
+import Input from "./Componemt/Input";
+import Output from "./Componemt/Output";
+import "./App.css";
+import List from "./Componemt/List";
 
 function App() {
-  const [text, setText] = useState("")
+  const [text, setText] = useState("");
 
-  const [pokeDate, setPokeDate] = useState("")
+  const [pokeDate, setPokeDate] = useState("");
 
-  const [pokeLists, setPokeLists] = useState([])
+  const [pokeLists, setPokeLists] = useState([]);
 
   const handleInput = async () => {
     if (text <= 1025 && text >= 1) {
-      const poke = await fetch(`https://pokeapi.co/api/v2/pokemon/${text}`)
-      const date = await poke.json()
-      console.log(date)
-      setPokeDate(date)
-      setText("")
+      const poke = await fetch(`https://pokeapi.co/api/v2/pokemon/${text}`);
+      const date = await poke.json();
+      console.log(date);
+      setPokeDate(date);
+      setText("");
     } else {
-      alert("ちゃんと入力するのじゃ")
-      setText("")
+      alert("ちゃんと入力するのじゃ");
+      setText("");
       return;
     }
-  }
+  };
 
   const handleOutput = () => {
     const lists = {
       id: pokeDate.id,
       name: pokeDate.name,
       gazo: pokeDate.sprites.front_default,
-      irogazo: pokeDate.sprites.front_shiny
-    }
-    const newList = [...pokeLists, lists]
-    setPokeLists(newList)
-    setPokeDate("")
-  }
-
+      irogazo: pokeDate.sprites.front_shiny,
+    };
+    const newList = [...pokeLists, lists];
+    setPokeLists(newList);
+    setPokeDate("");
+  };
 
   return (
     <>
-      <Input
-        text={text}
-        setText={setText}
-        handleInput={handleInput}
-      />
-      {pokeDate !== "" &&
-        <Output
-          pokeDate={pokeDate}
-          handleOutput={handleOutput}
-        /> ||
+      <Input text={text} setText={setText} handleInput={handleInput} />
+      {(pokeDate !== "" && (
+        <Output pokeDate={pokeDate} handleOutput={handleOutput} />
+      )) || (
         <div>
           <h1>　</h1>
           <h1>　</h1>
           <h1>　</h1>
-        </div>}
+        </div>
+      )}
       <p>保存リスト</p>
       {pokeLists.map((pokeList, index) => (
         <List
@@ -65,8 +59,9 @@ function App() {
           irogazo={pokeList.irogazo}
         />
       ))}
+      <button>独裁スイッチ</button>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
