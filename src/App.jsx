@@ -37,6 +37,8 @@ function App() {
     setPokeDate("");
   };
 
+  const handleDelete = () => {};
+
   return (
     <>
       <Input text={text} setText={setText} handleInput={handleInput} />
@@ -57,9 +59,9 @@ function App() {
           name={pokeList.name}
           gazo={pokeList.gazo}
           irogazo={pokeList.irogazo}
+          handleDelete={handleDelete}
         />
       ))}
-      <button>独裁スイッチ</button>
     </>
   );
 }
